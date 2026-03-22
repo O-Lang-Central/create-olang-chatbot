@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>O-Lang Chatbot</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    #chat { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; height: 400px; overflow-y: auto; }
+    .msg { margin: 0.5rem 0; padding: 0.5rem 1rem; border-radius: 6px; }
+    .user { background: #e3f2fd; margin-left: 20%; }
+    .bot { background: #f5f5f5; margin-right: 20%; }
+    #input { display: flex; gap: 0.5rem; margin-top: 1rem; }
+    #input input { flex: 1; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; }
+    #input button { padding: 0.5rem 1rem; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    .error { color: #c62828; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>🤖 O-Lang Governed Chatbot</h1>
+  <div id="chat"></div>
+  <form id="input">
+    <input id="question" type="text" placeholder="Ask something…" autocomplete="off" />
+    <button type="submit">Send</button>
+  </form>
+  <div id="error" class="error"></div>
+
+  <script>
+    const chat = document.getElementById('chat');
+    const form = document.getElementById('input');
+    const input = document.getElementById('question');
+    const error = document.getElementById('error');
+
+    function addMsg(text, isUser) {
+      const div = document.createElement('div');
+      div.className = `msg ${isUser ? 'user' : 'bot'}`;
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const question = input.value.trim();
+      if (!question) return;
+      
+      addMsg(question, true);
+      input.value = '';
+      error.textContent = '';
+
+      try {
+        const res = await fetch('/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            workflow_path: 'rag-chatbot-chat.ol',
+            inputs: { user_question: question },
+            chain: ['intent-classifier', 'memory-sqlite', 'llm-groq']
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          addMsg(data.result.response || JSON.stringify(data.result), false);
+        } else {
+          throw new Error(data.error || 'Unknown error');
+        }
+      } catch (err) {
+        error.textContent = `Error: ${err.message}`;
+        addMsg('⚠️ Could not get a response. Check console for details.', false);
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

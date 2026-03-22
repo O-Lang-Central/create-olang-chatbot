@@ -1,0 +1,21 @@
+{
+  "name": "olang-chatbot-kernel",
+  "version": "1.0.0",
+  "private": true,
+  "main": "kernel-server.js",
+  "scripts": {
+    "start": "node kernel-server.js",
+    "dev": "node --watch kernel-server.js"
+  },
+  "dependencies": {
+    "@o-lang/olang": "^1.2.15",
+    "@o-lang/memory-sqlite": "^1.0.0",
+    "@o-lang/intent-classifier": "^1.0.0",
+    "@o-lang/llm-groq": "^1.0.0",
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

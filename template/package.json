@@ -1,0 +1,22 @@
+{
+  "name": "my-chatbot",
+  "version": "1.0.0",
+  "description": "O-Lang governed RAG chatbot",
+  "scripts": {
+    "start": "concurrently --names \"docs,kernel,api\" --prefix-colors \"blue,green,yellow\" \"npm run start:docs\" \"npm run start:kernel\" \"npm run start:api\"",
+    "start:docs":   "pip install olang-semantic-doc-search --quiet && olang-semantic-doc-search",
+    "start:kernel": "cd kernel && npm install --silent && node kernel-server.js",
+    "start:api":    "pip install fastapi uvicorn httpx python-dotenv --quiet && python api/api.py",
+    "start:node":   "concurrently --names \"docs,kernel,api\" --prefix-colors \"blue,green,yellow\" \"npm run start:docs\" \"npm run start:kernel\" \"npm run start:api:node\"",
+    "start:api:node": "cd api && npm install --silent && node api.js",
+    "ingest":       "node scripts/ingest.js",
+    "health":       "node -e \"require('http').get('http://localhost:3000/health', r => { let d=''; r.on('data',c=>d+=c); r.on('end',()=>console.log(JSON.parse(d))); })\"",
+    "stop":         "npx kill-port 3000 4000 8080"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

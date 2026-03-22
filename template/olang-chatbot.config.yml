@@ -1,0 +1,32 @@
+# olang-chatbot.config.yml
+# Configuration schema — validated at startup
+
+version: "1.0"
+
+# LLM Provider (pick one)
+llm:
+  provider: groq  # groq | anthropic | openai
+  # api_key_env: GROQ_API_KEY  # Optional override
+
+# Governance defaults
+governance:
+  strict_inputs: true
+  audit_log: true
+  max_generations: 3
+
+# Services
+services:
+  kernel:
+    port: 4000
+  api:
+    port: 3000
+    backend: python  # python | node
+  doc_search:
+    port: 8080
+
+# Document ingestion
+ingestion:
+  doc_root: ./docs
+  file_types: [".txt", ".md", ".pdf"]
+  chunk_size: 500
+  overlap: 50

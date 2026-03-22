@@ -1,0 +1,28 @@
+{
+  "name": "create-olang-chatbot",
+  "version": "1.0.0",
+  "description": "Scaffold a governed RAG chatbot powered by O-Lang in seconds",
+  "main": "index.js",
+  "bin": {
+    "create-olang-chatbot": "./bin/create-olang-chatbot.js"
+  },
+  "scripts": {
+    "test": "node bin/create-olang-chatbot.js test-chatbot"
+  },
+  "keywords": [
+    "o-lang", "chatbot", "rag", "governance", "scaffold", "create"
+  ],
+  "author": "O-Lang team <info@olang.cloud>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/o-lang/create-olang-chatbot.git"
+  },
+  "dependencies": {
+    "fs-extra": "^11.2.0",
+    "kleur":    "^4.1.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
